@@ -1,0 +1,23 @@
+services:
+  # Equipamento de laboratório (alvo do backup)
+  lab-router:
+    build: ./lab
+    container_name: lab-router
+    environment:
+      LAB_USER: ${LAB_USER:-admin}
+      LAB_PASS: ${LAB_PASS:?defina LAB_PASS no .env}
+    ports:
+      - "2222:22"   # opcional: permite testar o SSH a partir do host
+
+  # A automação
+  netbackup:
+    build: .
+    container_name: netbackup
+    env_file: .env
+    volumes:
+      - ./backups:/app/backups
+      - ./data:/app/data
+      - ./inventory.yaml:/app/inventory.yaml:ro
+    depends_on:
+      - lab-router
+    restart: unless-stopped

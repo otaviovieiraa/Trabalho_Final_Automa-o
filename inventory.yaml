@@ -1,0 +1,20 @@
+# Inventário de equipamentos.
+# NUNCA coloque senhas aqui: user_env / pass_env guardam apenas o NOME
+# da variável de ambiente (definida no .env) que contém a credencial.
+devices:
+  - name: lab-router
+    host: lab-router          # nome do container no docker-compose
+    port: 22
+    device_type: linux        # tipos do Netmiko: cisco_ios, mikrotik_routeros, huawei, linux...
+    command: cat /etc/router.conf   # em um Cisco seria: show running-config
+    user_env: LAB_USER
+    pass_env: LAB_PASS
+
+  # Exemplo de equipamento real (descomente e ajuste):
+  # - name: sw-core
+  #   host: 192.168.1.2
+  #   device_type: cisco_ios
+  #   command: show running-config
+  #   user_env: CORE_USER
+  #   pass_env: CORE_PASS
+  #   secret_env: CORE_ENABLE
